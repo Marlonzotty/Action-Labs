@@ -1,0 +1,364 @@
+$primary: #1f9bef;
+$primary-dark: #0c4da2;
+$surface: #ffffff;
+$muted: #6b7a90;
+$background: #f3f7fb;
+$border: #d9e2ef;
+$success: #2bb673;
+$danger: #e63946;
+$neutral: #9aa7bd;
+
+.app-shell {
+  min-height: 100dvh;
+  background: $background;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.25rem 1.5rem;
+  gap: 2rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: $primary-dark;
+
+  &__logo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+  }
+
+  &__brand {
+    font-size: 0.9rem;
+
+    span {
+      color: $primary;
+    }
+  }
+}
+
+.app-card {
+  width: 100%;
+  max-width: 26.5rem;
+  background: $surface;
+  border-radius: 22px;
+  padding: 2rem 1.5rem 2.5rem;
+  box-shadow: 0 22px 35px rgba(14, 52, 100, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+
+  &__title {
+    margin: 0;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+    color: $primary-dark;
+  }
+}
+
+.exchange-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  &__input {
+    padding: 0.85rem 1rem;
+    border-radius: 999px;
+    border: 1.5px solid $border;
+    background: #f9fbfe;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba(31, 155, 239, 0.35);
+      background: $surface;
+    }
+
+    &--invalid {
+      border-color: $danger;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: $muted;
+  }
+
+  &__error {
+    margin: 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: $danger;
+  }
+
+  &__submit {
+    margin-top: 0.25rem;
+    border: none;
+    border-radius: 999px;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #fff;
+    background: linear-gradient(90deg, #37b4ff, $primary);
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease;
+
+    &:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    &:disabled {
+      cursor: wait;
+      filter: grayscale(0.3);
+    }
+  }
+
+  &__loading {
+    text-transform: lowercase;
+    letter-spacing: 0.08em;
+  }
+}
+
+.feedback {
+  margin: 0;
+  font-size: 0.82rem;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+
+  &--error {
+    background: rgba(230, 57, 70, 0.12);
+    color: $danger;
+  }
+}
+
+.current-rate {
+  background: linear-gradient(180deg, #f4f9ff 0%, #ffffff 100%);
+  border: 1px solid $border;
+  border-radius: 18px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 16px 30px rgba(18, 61, 120, 0.08);
+
+  h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $primary-dark;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  &__timestamp {
+    margin: 0.3rem 0 0;
+    font-size: 0.78rem;
+    color: $muted;
+  }
+
+  &__pair {
+    font-weight: 700;
+    color: $primary;
+    letter-spacing: 0.1em;
+  }
+
+  &__value {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $primary-dark;
+    letter-spacing: 0.08em;
+  }
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+
+    h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: $primary-dark;
+    }
+  }
+
+  &__toggle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid $primary;
+    background: transparent;
+    color: $primary;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: $primary;
+      color: #fff;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.history-card {
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid $border;
+  background: #f9fbfe;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 12px 24px rgba(12, 48, 96, 0.08);
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: $primary-dark;
+    letter-spacing: 0.05em;
+  }
+
+  &__date {
+    font-size: 0.9rem;
+  }
+
+  &__time {
+    font-size: 0.8rem;
+    color: $muted;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem 1rem;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    dt {
+      margin: 0;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: $muted;
+      letter-spacing: 0.08em;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+      color: $primary-dark;
+      letter-spacing: 0.03em;
+    }
+
+    &--highlight dd {
+      color: $primary;
+    }
+
+    &--diff {
+      padding-top: 0.65rem;
+      border-top: 1px dashed $border;
+
+      dd {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-weight: 700;
+      }
+    }
+
+    &--up dd {
+      color: $success;
+    }
+
+    &--down dd {
+      color: $danger;
+    }
+
+    &--flat dd {
+      color: $neutral;
+    }
+  }
+
+  &__icon {
+    font-size: 0.75rem;
+  }
+}
+
+.app-footer {
+  font-size: 0.75rem;
+  text-align: center;
+  color: $muted;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 720px) {
+  .app-shell {
+    padding-block: 3rem;
+  }
+
+  .app-card {
+    padding: 2.5rem 2.5rem 3rem;
+    gap: 2rem;
+  }
+}
